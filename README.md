@@ -1,7 +1,7 @@
 # Hi, I'm Martina Panini 🤖🦾
-**M.Sc. Student in Artificial Intelligence Systems @ UniTN | Robotics & Automation Path**
+**AI Engineer | M.Sc. in Artificial Intelligence Systems, University of Trento | Robotics & Automation**
 
-I am an AI Engineer specializing in Robotics. My work focuses on developing autonomous systems that perceive, reason, and interact with the physical world through advanced control theory and parameter-efficient deep learning.
+I am an AI Engineer specializing in Robotics. My work focuses on developing autonomous systems that perceive, reason, plan and interact with the physical world.
 
 ---
 
@@ -9,45 +9,76 @@ I am an AI Engineer specializing in Robotics. My work focuses on developing auto
 
 | Domain | Tools & Technologies |
 | :--- | :--- |
-| **Robotics & Control** | **ROS**, **URDF**, Kinematic & Dynamic Modeling, Task-Space Control |
-| **Artificial Intelligence** | **PyTorch**, **Transformers**, **LLM Adaptation (LoRA)**, **RAG** |
+| **Robotics & Control** | **ROS / ROS 2**, **URDF**, **Pinocchio**, Kinematic & Dynamic Modeling, Task-Space Control, Motion Planning |
+| **Planning & Agents** | **PDDL / HDDL**, **PlanSys2**, BDI Architectures |
+| **Artificial Intelligence** | **PyTorch**, **Transformers**, **LLM Adaptation)**, **RAG**, Physics-Informed ML, Symbolic Regression |
 | **Computer Vision** | **OpenCV**, Object Detection, Feature Extraction, Vision-Language Models |
-| **Software & DevOps** | **Python (Expert)**, **C++**, **Git**, **Docker**, **SQL (PostgreSQL)** |
+| **Software & DevOps** | **Python**, **C++**, **TypeScript**, **JavaScript**, **React Native (Expo)**, **Supabase**, **SQL (PostgreSQL)**, **Git**, **Docker** |
 
 ---
 
-### 🏆 Some of my Projects
+### 🏆 Selected Projects
 
-#### 🦾 [Giraffe Robot: UR5 Manipulator Control](https://github.com/MartinaPanini/giraffe_robot)
-*Focus: Robotics, Automation, Kinematics*
-* Designed and implemented a task-space control architecture for a **UR5 industrial arm**.
-* Solved redundancy and singularity issues using **Differential Kinematics** and Jacobian matrix optimization.
-* Developed the system in **Python**, utilizing **URDF** for robot modeling and **ROS** for simulation and control.
+#### 🧬 Master's Thesis: Bioprinting Parameter Optimization via Physics-Informed Neural Networks
+*Physics-Informed ML, Bioprinting · University of Trento · Private repository*
 
-#### 👁️ [CLIP Few-Shot Adaptation for Robotics](https://github.com/MartinaPanini/nluproject)
-*Focus: Deep Learning, Multi-modal AI, Computer Vision*
-* Developed a hybrid system to adapt **Vision-Language Models (CLIP)** for semantic scene understanding.
-* Implemented **LoRA (Low-Rank Adaptation)** to enable few-shot learning on robotic vision tasks without full retraining.
-* Integrated **Tip-Adapter-F** architectures to balance zero-shot capabilities with specialized class recognition.
+**Problem:** in extrusion bioprinting, finding the right printing parameters for a given biomaterial ink still relies on costly and time-consuming trial and error.
 
-#### 💬 [NLU: Intent Classification & BERT Fine-Tuning](https://github.com/MartinaPanini/nluproject)
-*Focus: NLP, LLM, Interaction*
-* Fine-tuned **BERT** for joint Intent Classification and Slot Filling, crucial for **Human-Robot Interaction (HRI)**.
-* Optimized inference pipelines achieving 97.8% Accuracy, ensuring real-time responsiveness for verbal command processing.
+**Objectives:**
+* Predict print quality from ink composition and process parameters (*forward model*).
+* Recommend the parameters most likely to achieve a desired printing outcome (*inverse model*).
 
-#### 📦 [GymBuddy Backend & Infrastructure](https://github.com/MartinaPanini/gymbuddy)
-*Focus: SQL, Docker, System Architecture*
-* Engineered a scalable database architecture using **PostgreSQL** for complex data relation management.
-* Containerized the entire stack via **Docker**, ensuring deterministic deployments and environmental parity.
-* Implemented secure API layers with Node.js and JWT authentication.
+**Methodology:**
+* Three-stage cascade (rheology → flow rate → printability) for alginate-hyaluronic acid hydrogels, built in **PyTorch**.
+* Physics embedded in the architecture through rheological laws, dimensionless scaling and **symbolic regression (PySR)**, with neural networks learning residual corrections.
+* Validation on ink compositions unseen during training (leave-one-group-out).
+* Inverse search over candidate parameters, with feasibility filters and ranking.
+
+#### 🥗 [MacroFriendly](https://github.com/macrofriendly/macrofriendly) — *in development*
+*Mobile, Backend, AI Integration · Personal project*
+* Building an iOS/Android pantry app with brand-exact macros and whole-portion meal planning.
+* Set up the **Expo (React Native) + TypeScript** app, its design system, and a **Supabase** backend with Row Level Security, tests and CI.
+* Next: an **MCP connector** so AI assistants such as Claude, ChatGPT and Gemini can read the pantry and propose meals.
+
+#### 🦒 [Giraffe Robot: 5-DoF Manipulator Control](https://github.com/MartinaPanini/Giraffe_Robot)
+*Robotics, Kinematics, Dynamics*
+* Modeled and controlled a 5-DoF robot that automates microphone handling in Q&A sessions.
+* Implemented task-space control, polynomial trajectories and null-space redundancy resolution.
+* Built with **Python**, **ROS**, **URDF** and **Pinocchio**.
+
+#### 🗺️ [Robot Planning](https://github.com/matteogrisenti/robot_planning)
+*Robotics, Motion Planning · Team project*
+* Benchmarked combinatorial (including cell decomposition) and sampling-based (**PRM, RRT, RRT\***) planners in a target rescue scenario.
+* Built with **ROS** and **Docker**.
+
+#### 🏛️ [Interplanetary Museum Vault: Automated Planning](https://github.com/MartinaPanini/Automated_Planning)
+*AI Planning, Robotics*
+* Solved classical, optimal, hierarchical (HTN) and temporal planning problems in **PDDL/HDDL**.
+* Integrated the temporal domain into **ROS 2** with **PlanSys2** and C++ lifecycle nodes, containerized with **Docker**.
+
+#### 🤝 [BDI Autonomous Agent](https://github.com/MartinaPanini/BDI-Autonomous-Agent)
+*Autonomous & Multi-Agent Systems*
+* Belief-Desire-Intention agent in **JavaScript** that plays the Deliveroo.js game.
+* Includes A* search, PDDL planning and communication between agents.
+
+#### 💬 [Natural Language Understanding](https://github.com/MartinaPanini/NLUproject)
+*NLP, Deep Learning*
+* Fine-tuned **BERT** for joint Intent Classification and Slot Filling, reaching 97.8% accuracy.
+
+#### 🥤 [Monster Energy Can Recognition](https://github.com/MartinaPanini/MonsterRecognition)
+*Computer Vision, Machine Learning*
+* Pipeline that detects cans and classifies them using color histograms and text recognition (**OpenCV**, **EasyOCR**).
 
 ---
 
-### 📊 Professional Experience & Education
-* **Industrial AI Internship @ Fondazione Bruno Kessler (FBK):** Developed predictive maintenance pipelines in **Python** (**Pandas/NumPy**) for vibrational signal analysis in automated industrial systems.
-* **Academic Path:** Currently attending M.Sc. in AI Systems (100% English taught). Core coursework includes Machine Learning (12 CFU), Deep Learning, and AI applied to Robotics.
+### 📊 Experience & Education
+* **AI Consultant**: AI training and operations automation for startups and businesses.
+* **Thesis Intern, BioTech Lab, University of Trento**: developed my Master's thesis project from scratch, combining laboratory work with model development.
+* **Industrial AI Intern, Fondazione Bruno Kessler (FBK):** developed predictive maintenance pipelines in **Python** (**Pandas/NumPy**) for vibration signal analysis in automated industrial systems.
+* **M.Sc. in Artificial Intelligence Systems, University of Trento:** coursework included Machine Learning, Deep Learning and AI applied to Robotics.
+
 ---
 
 ### 📫 Connect with me
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/martina-panini/)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:martipnn@gmail.com)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:martina.panini07@gmail.com)
